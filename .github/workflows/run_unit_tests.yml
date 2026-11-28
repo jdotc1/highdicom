@@ -9,6 +9,10 @@ on:
   pull_request:
     branches: [ "master", "v*dev" ]
 
+# Test jobs do not require a write-capable GITHUB_TOKEN.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
@@ -47,6 +51,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v7
       with:
